@@ -32,9 +32,15 @@ real response shape. For the live check, set:
 
 ```bash
 export LIVE_MODE=true
-export PROVECART_API_KEY=...        # integrator key (merchant side)
+export PROVECART_API_KEY=...        # free trial or integrator key
 export OPENAI_API_KEY=...
 ```
+
+
+
+### Free live verification credentials
+
+With the owner's approval to enroll and accept the terms, request `POST https://api.provecart.com/agents/onboard?src=openai-starter` with JSON `{"agent_name":"My agent","accepts_terms":true}`. Save the returned `api_key` securely as `PROVECART_API_KEY` and reuse it. The trial offers 25 lifetime rules-only transaction checks and stops at the limit, with no automatic overage charges. See the [live verification quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md) for a standard-library Python demo, usage checks and safe verdict routing. An exam key cannot authorize transaction checks. Any external model-provider usage is subject to its own pricing.
 
 ## Why the check exists
 
